@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Icarus EP Campaign Performance Report</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #000;
+        }
+
+        .container {
+            <!-- max-width: 1200px; -->
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header Section */
+        header {
+            background: #000;
+            color: white;
+            padding: 2rem 0;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .logo {
+            background: rgba(255,255,255,0.2);
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            font-weight: 600;
+            backdrop-filter: blur(10px);
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .date-info {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        nav {
+            background: rgba(255,255,255,0.1);
+            padding: 0.8rem 0;
+            border-radius: 10px;
+            backdrop-filter: blur(10px);
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+            transition: all 0.3s ease;
+        }
+
+        nav a:hover {
+            background: rgba(255,255,255,0.2);
+            transform: translateY(-2px);
+        }
+
+        /* Executive Summary Section */
+        .executive-summary {
+            background: white;
+            margin: 3rem 0;
+            padding: 3rem;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .section-title {
+            font-size: 2rem;
+            color: #667eea;
+            margin-bottom: 2rem;
+            text-align: center;
+            font-weight: 700;
+        }
+
+        .summary-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .summary-card {
+            background: linear-gradient(135deg, #e6ffe6 0%, #f0fff0 100%);
+            padding: 2rem;
+            border-radius: 12px;
+            text-align: center;
+            border-left: 5px solid #28a745;
+            transition: transform 0.3s ease;
+        }
+
+        .summary-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .summary-card h3 {
+            font-size: 1.8rem;
+            color: #28a745;
+            margin-bottom: 0.5rem;
+        }
+
+        .summary-card p {
+            color: #555;
+            font-size: 1.1rem;
+        }
+
+        .summary-text {
+            background: #f8f9ff;
+            padding: 2rem;
+            border-radius: 12px;
+            border-left: 5px solid #667eea;
+        }
+
+        /* Data Analysis Section */
+        .data-analysis {
+            background: white;
+            margin: 3rem 0;
+            padding: 3rem;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 2rem 0;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+
+        .data-table th {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 1.2rem;
+            text-align: left;
+            font-weight: 600;
+        }
+
+        .data-table td {
+            padding: 1.2rem;
+            border-bottom: 1px solid #eee;
+        }
+
+        .data-table tbody tr:nth-child(even) {
+            background-color: #f8f9fa;
+        }
+
+        .data-table tbody tr:hover {
+            background-color: #e3f2fd;
+            transform: scale(1.01);
+            transition: all 0.3s ease;
+        }
+
+        .chart-container {
+            background: #f8f9ff;
+            padding: 2rem;
+            border-radius: 12px;
+            margin: 2rem 0;
+            text-align: center;
+            border: 2px dashed #667eea;
+        }
+
+        .analysis-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .analysis-text {
+            background: #fff;
+            padding: 2rem;
+            border-radius: 12px;
+            border-left: 5px solid #007bff;
+        }
+
+        .analysis-text h4 {
+            color: #007bff;
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+        }
+
+        .highlight {
+            background: linear-gradient(120deg, #a8edea 0%, #fed6e3 100%);
+            padding: 0.2rem 0.5rem;
+            border-radius: 5px;
+            font-weight: 600;
+        }
+
+        /* Recommendations Section */
+        .recommendations {
+            background: linear-gradient(135deg, #f0f8ff 0%, #e6f3ff 100%);
+            margin: 3rem 0;
+            padding: 3rem;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .recommendations-list {
+            list-style: none;
+            margin-top: 2rem;
+        }
+
+        .recommendations-list li {
+            background: white;
+            margin: 1rem 0;
+            padding: 1.5rem;
+            border-radius: 12px;
+            border-left: 5px solid #007bff;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .recommendations-list li:hover {
+            transform: translateX(10px);
+        }
+
+        .recommendations-list li::before {
+            content: "✓";
+            color: #28a745;
+            font-weight: bold;
+            font-size: 1.5rem;
+            margin-right: 1rem;
+        }
+
+        /* Footer Section */
+        footer {
+            background: #333333;
+            color: white;
+            text-align: center;
+            padding: 3rem 0;
+            margin-top: 3rem;
+        }
+
+        .footer-content {
+            margin-bottom: 1rem;
+        }
+
+        .social-links {
+            margin: 1rem 0;
+        }
+
+        .social-links span {
+            margin: 0 1rem;
+            padding: 0.5rem 1rem;
+            background: #555;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .social-links span:hover {
+            background: #007bff;
+            transform: scale(1.1);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .container {
+                padding: 0 15px;
+            }
+
+            h1 {
+                font-size: 2rem;
+            }
+
+            .header-content {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .analysis-content {
+                grid-template-columns: 1fr;
+            }
+
+            .data-table {
+                font-size: 0.9rem;
+            }
+
+            .data-table th,
+            .data-table td {
+                padding: 0.8rem;
+            }
+
+            nav ul {
+                flex-direction: column;
+                gap: 1rem;
+            }
+        }
+
+        /* Performance Indicators */
+        .metric-good {
+            color: #28a745;
+            font-weight: 600;
+        }
+
+        .metric-warning {
+            color: #ffc107;
+            font-weight: 600;
+        }
+
+        .metric-poor {
+            color: #dc3545;
+            font-weight: 600;
+        }
+        .container img {
+            width: 100%;
+            border-radius: 20px;
+        }
+
+
+        
+    </style>
+</head>
+<body>
+    <header>
+
+        <div class="container">
+            <img src="./banner.png" alt="">
+            <h1>Icarus EP Campaign Performance Report</h1>
+            <p class="date-info">Campaign Period: August 19, 2025 - September 08, 2025</p>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- Executive Summary Section -->
+        <section class="executive-summary">
+            <h2 class="section-title">Executive Summary</h2>
+            
+            <div class="summary-cards">
+                <div class="summary-card">
+                    <h3>1,754</h3>
+                    <p>Total Conversions</p>
+                </div>
+                <div class="summary-card">
+                    <h3>$1,086</h3>
+                    <p>Total Spend</p>
+                </div>
+                <div class="summary-card">
+                    <h3>4 Markets</h3>
+                    <p>Global Reach</p>
+                </div>
+            </div>
+
+            <div class="summary-text">
+                <p>The <strong>Icarus EP campaign</strong> successfully drove streams across multiple international markets from August 19 to September 8, 2025. <span class="highlight">Japan emerged as the most cost-effective market</span> with new video content generating 36 conversions at just $0.54 per result. Canada demonstrated strong performance with 118 conversions, while Germany and UK provided solid foundation metrics. The campaign's strategic approach of testing different content formats and optimizing based on CPR performance has yielded valuable insights for future scaling opportunities.</p>
+            </div>
+        </section>
+
+        <!-- Data Analysis Section -->
+        <section class="data-analysis">
+            <h2 class="section-title">Performance Analysis</h2>
+            
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Market</th>
+                        <th>Results</th>
+                        <th>Reach</th>
+                        <th>Impressions</th>
+                        <th>Cost per Result</th>
+                        <th>Spend</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Germany</strong></td>
+                        <td>15 conversions</td>
+                        <td>2,347</td>
+                        <td>3,766</td>
+                        <td class="metric-warning">$2.70</td>
+                        <td>$40.52</td>
+                    </tr>
+                    <tr>
+                        <td><strong>UK</strong></td>
+                        <td>31 conversions</td>
+                        <td>2,060</td>
+                        <td>3,396</td>
+                        <td class="metric-warning">$1.28</td>
+                        <td>$39.82</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Canada</strong></td>
+                        <td>118 conversions</td>
+                        <td>8,763</td>
+                        <td>15,956</td>
+                        <td class="metric-good">$1.21</td>
+                        <td>$142.00</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Japan (Old videos)</strong></td>
+                        <td>1,895 conversions</td>
+                        <td>139,680</td>
+                        <td>240,438</td>
+                        <td class="metric-good">$0.54</td>
+                        <td>$1,014.00</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Japan (New videos)</strong></td>
+                        <td>36 conversions</td>
+                        <td>6,964</td>
+                        <td>10,711</td>
+                        <td class="metric-good">$1.68</td>
+                        <td>$60.26</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="chart-container">
+                <div id="chart">
+                    <h3>📊 Cost Per Result by Market</h3>
+                    <p><em>[Insert Chart.js Bar Chart: Cost Performance Analysis]</em></p>
+                    <!-- // Add Chart.js script and configure data:
+                         // const data = { labels: ['Germany', 'UK', 'Canada', 'Japan (Old)', 'Japan (New)'], 
+                         //                datasets: [{ data: [2.70, 1.28, 1.21, 0.54, 1.68] }] } -->
+                </div>
+            </div>
+
+            <div class="analysis-content">
+                <div class="analysis-text">
+                    <h4>Market Performance Insights</h4>
+                    <p><strong>Japan dominated performance</strong> with exceptional cost efficiency at $0.54 CPR for existing content, generating 1,895 conversions. The campaign team's decision to pause and optimize higher-cost markets (Germany and UK at $2.70 and $1.28 respectively) demonstrates strategic budget management. <span class="highlight">Canada's $1.21 CPR with 118 conversions</span> shows promising scalability potential.</p>
+                </div>
+                <div class="analysis-text">
+                    <h4>Content Strategy Success</h4>
+                    <p>The <strong>new video content strategy</strong> for Japan generated 36 additional conversions at $1.68 CPR, validating the creative refresh approach. The significant reach expansion (139K+ impressions for old videos) indicates strong audience resonance. <span class="highlight">Feature.fm integration</span> as the conversion destination proved effective across all markets.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Recommendations Section -->
+        <section class="recommendations">
+            <h2 class="section-title">Strategic Recommendations</h2>
+            
+            <ol class="recommendations-list">
+                <li>
+                    <strong>Scale Japan Campaign to $80/day:</strong> With proven $0.54 CPR performance, Japan represents the highest ROI opportunity. Monitor performance closely and maintain current creative assets while testing new content variations.
+                </li>
+                <li>
+                    <strong>Optimize Canada Market Expansion:</strong> Canada's $1.21 CPR and strong conversion volume (118) justify increased budget allocation. Test audience expansion and new creative formats to drive further growth.
+                </li>
+                <li>
+                    <strong>Strategic Pause and Retargeting:</strong> Temporarily pause Germany and UK campaigns while developing new creative assets and refined targeting strategies. Focus on lookalike audiences based on Japan and Canada converters.
+                </li>
+                <li>
+                    <strong>Creative Asset Optimization:</strong> Develop Japan-specific video content variations and test across other markets. Leverage high-performing creative elements from Japan campaign in new market approaches.
+                </li>
+            </ol>
+        </section>
+    </main>
+</body>
+</html>
